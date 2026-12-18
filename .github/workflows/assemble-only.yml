@@ -1,0 +1,111 @@
+name: Assemble birthday cake MP4 from saved chunks
+
+on:
+  push:
+    branches:
+      - arena/c8adddf5-cake
+    paths:
+      - ".github/workflows/assemble-only.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download chunks from render run50376095998
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: parts
+          run-id: 50376095998
+          github-token: ${{ github.token }}
+
+      - name: Concat video and mix audio
+        run: |
+          rc=0
+          {
+            set -x
+            ls -R parts
+            command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+            ffmpeg -version | head -1
+            : > list.txt
+            for d in $(ls -d parts/chunk-* | sort -V); do
+              echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt
+            done
+            cat list.txt
+            wc -l list.txt
+            ffmpeg -y -f concat -safe0 -i list.txt -c:v copy -an video_only.mp4
+            ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4 || true
+            python3 -m venv blocky-studio/.venv
+            blocky-studio/.venv/bin/pip install -q numpy imageio-ffmpeg
+            mkdir -p blocky-studio/public/audio
+            blocky-studio/.venv/bin/python blocky-studio/scripts/mix_audio.py \
+              blocky-studio/projects/birthday_cake/audio/narration.wav \
+              blocky-studio/projects/birthday_cake/words.json \
+              blocky-studio/public/audio/birthday_cake.wav \
+              --sounds blocky-studio/projects/birthday_cake/sounds.json \
+              --sfx-dir blocky-studio/sfx
+            ffmpeg -y -i video_only.mp4 -i blocky-studio/public/audio/birthday_cake.wav \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4
+            ffprobe -v error -show_entries format=duration -of csv=p=0 birthday_cake.mp4
+            ls -la birthday_cake.mp4
+          } > assemble.log 2>&1 || rc=$?
+          tail -40 assemble.log
+          if [ "$rc" -ne 0 ]; then
+            msg=$(tail -n80 assemble.log | head -c60000)
+            msg=${msg//'%'/'%25'}
+            msg=${msg//$'\r'/'%0D'}
+            msg=${msg//$'\n'/'%0A'}
+            echo "::error title=Assemble failed (exit $rc)::${msg}"
+            exit "$rc"
+          fi
+
+      - name: Upload final artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: birthday-cake-video
+          path: birthday_cake.mp4
+          if-no-files-found: error
+
+      - name: Push MP4 to render-output branch
+        run: |
+          rc=0
+          {
+            set -x
+            mkdir -p render-out
+            sz=$(stat -c%s birthday_cake.mp4)
+            echo "mp4 size: $sz"
+            if [ "$sz" -gt 90000000 ]; then
+              split -b45m birthday_cake.mp4 render-out/birthday_cake.mp4.
+            else
+              cp birthday_cake.mp4 render-out/birthday_cake.mp4
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B render-output
+            git add render-out
+            git commit -m "Assembled birthday_cake.mp4 from run50376095998"
+            git push --force origin render-output
+          } > push.log 2>&1 || rc=$?
+          tail -30 push.log
+          if [ "$rc" -ne 0 ]; then
+            msg=$(tail -n60 push.log | head -c60000)
+            msg=${msg//'%'/'%25'}
+            msg=${msg//$'\r'/'%0D'}
+            msg=${msg//$'\n'/'%0A'}
+            echo "::error title=Push failed (exit $rc)::${msg}"
+            exit "$rc"
+          fi

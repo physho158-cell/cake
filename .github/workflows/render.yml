@@ -8,6 +8,7 @@ on:
     paths-ignore:
       - ".github/workflows/render.yml"
       - ".github/workflows/render-chunks.yml"
+      - ".github/workflows/assemble-only.yml"
       - "blocky-studio/render.sh"
       - "blocky-studio/projects/birthday_cake/sounds.json"
 
