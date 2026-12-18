@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - arena/c8adddf5-cake
+    paths-ignore:
+      - ".github/workflows/render.yml"
+      - ".github/workflows/render-chunks.yml"
+      - "blocky-studio/render.sh"
+      - "blocky-studio/projects/birthday_cake/sounds.json"
 
 permissions:
   contents: write

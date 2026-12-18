@@ -1,0 +1,128 @@
+name: Render birthday cake (parallel chunks)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: blocky-studio
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { idx: 0, frames: "0-672" }
+          - { idx: 1, frames: "673-1345" }
+          - { idx: 2, frames: "1346-2018" }
+          - { idx: 3, frames: "2019-2691" }
+          - { idx: 4, frames: "2692-3364" }
+          - { idx: 5, frames: "3365-4034" }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blocky-studio/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Render chunk ${{ matrix.idx }} (frames ${{ matrix.frames }})
+        env:
+          RENDER_FRAMES: ${{ matrix.frames }}
+        run: |
+          rc=0
+          bash render.sh > render.log 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            msg=$(tail -n150 render.log | head -c60000)
+            msg=${msg//'%'/'%25'}
+            msg=${msg//$'\r'/'%0D'}
+            msg=${msg//$'\n'/'%0A'}
+            echo "::error title=Chunk ${{ matrix.idx }} failed (exit $rc)::${msg}"
+            exit "$rc"
+          fi
+          tail -5 render.log
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.idx }}
+          path: blocky-studio/out/birthday_cake.mp4
+          if-no-files-found: error
+
+  assemble:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: parts
+
+      - name: Concat video and mix audio
+        run: |
+          ls -R parts
+          : > list.txt
+          for d in parts/chunk-*; do
+            echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt
+          done
+          cat list.txt
+          ffmpeg -y -f concat -safe0 -i list.txt -c:v copy -an video_only.mp4
+          python3 -m venv blocky-studio/.venv
+          blocky-studio/.venv/bin/pip install -q numpy imageio-ffmpeg
+          mkdir -p blocky-studio/public/audio
+          blocky-studio/.venv/bin/python blocky-studio/scripts/mix_audio.py \
+            blocky-studio/projects/birthday_cake/audio/narration.wav \
+            blocky-studio/projects/birthday_cake/words.json \
+            blocky-studio/public/audio/birthday_cake.wav \
+            --sounds blocky-studio/projects/birthday_cake/sounds.json \
+            --sfx-dir blocky-studio/sfx
+          ffmpeg -y -i video_only.mp4 -i blocky-studio/public/audio/birthday_cake.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4
+          ls -la birthday_cake.mp4
+
+      - name: Upload final artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: birthday-cake-video
+          path: birthday_cake.mp4
+          if-no-files-found: error
+
+      - name: Push MP4 to render-output branch
+        run: |
+          mkdir -p render-out
+          sz=$(stat -c%s birthday_cake.mp4)
+          echo "mp4 size: $sz"
+          if [ "$sz" -gt 90000000 ]; then
+            split -b45m birthday_cake.mp4 render-out/birthday_cake.mp4.
+          else
+            cp birthday_cake.mp4 render-out/birthday_cake.mp4
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B render-output
+          git add render-out
+          git commit -m "Assembled birthday_cake.mp4 from chunk run ${{ github.run_id }}"
+          git push --force origin render-output
