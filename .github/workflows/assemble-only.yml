@@ -37,25 +37,23 @@ jobs:
         run: |
           rc=0
           {
-            ls -R parts
-            command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-            : > list.txt
-            for d in $(ls -d parts/chunk-* | sort -V); do
-              echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt
-            done
-            wc -l list.txt
-            ffmpeg -y -f concat -safe0 -i list.txt -c:v copy -an video_only.mp4
-            python3 -m venv blocky-studio/.venv
-            blocky-studio/.venv/bin/pip install -q numpy imageio-ffmpeg
-            mkdir -p blocky-studio/public/audio
+            ls -R parts &&
+            { command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); } &&
+            : > list.txt &&
+            { for d in $(ls -d parts/chunk-* | sort -V); do echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt; done; } &&
+            wc -l list.txt &&
+            ffmpeg -y -f concat -safe 0 -i list.txt -c:v copy -an video_only.mp4 &&
+            python3 -m venv blocky-studio/.venv &&
+            blocky-studio/.venv/bin/pip install -q numpy imageio-ffmpeg &&
+            mkdir -p blocky-studio/public/audio &&
             blocky-studio/.venv/bin/python blocky-studio/scripts/mix_audio.py \
               blocky-studio/projects/birthday_cake/audio/narration.wav \
               blocky-studio/projects/birthday_cake/words.json \
               blocky-studio/public/audio/birthday_cake.wav \
               --sounds blocky-studio/projects/birthday_cake/sounds.json \
-              --sfx-dir blocky-studio/sfx
+              --sfx-dir blocky-studio/sfx &&
             ffmpeg -y -i video_only.mp4 -i blocky-studio/public/audio/birthday_cake.wav \
-              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4 &&
             ls -la birthday_cake.mp4
           } > assemble.log 2>&1 || rc=$?
           if [ "$rc" -ne 0 ]; then
