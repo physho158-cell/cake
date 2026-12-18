@@ -2,6 +2,11 @@ name: Render birthday cake (parallel chunks)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/c8adddf5-cake
+    paths:
+      - ".github/workflows/render-chunks.yml"
 
 permissions:
   contents: write
