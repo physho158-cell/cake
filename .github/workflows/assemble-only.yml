@@ -37,18 +37,14 @@ jobs:
         run: |
           rc=0
           {
-            set -x
             ls -R parts
             command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-            ffmpeg -version | head -1
             : > list.txt
             for d in $(ls -d parts/chunk-* | sort -V); do
               echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt
             done
-            cat list.txt
             wc -l list.txt
             ffmpeg -y -f concat -safe0 -i list.txt -c:v copy -an video_only.mp4
-            ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4 || true
             python3 -m venv blocky-studio/.venv
             blocky-studio/.venv/bin/pip install -q numpy imageio-ffmpeg
             mkdir -p blocky-studio/public/audio
@@ -60,18 +56,22 @@ jobs:
               --sfx-dir blocky-studio/sfx
             ffmpeg -y -i video_only.mp4 -i blocky-studio/public/audio/birthday_cake.wav \
               -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4
-            ffprobe -v error -show_entries format=duration -of csv=p=0 birthday_cake.mp4
             ls -la birthday_cake.mp4
           } > assemble.log 2>&1 || rc=$?
-          tail -40 assemble.log
           if [ "$rc" -ne 0 ]; then
-            msg=$(tail -n80 assemble.log | head -c60000)
+            msg=$(tail -n25 assemble.log | head -c3500)
             msg=${msg//'%'/'%25'}
             msg=${msg//$'\r'/'%0D'}
             msg=${msg//$'\n'/'%0A'}
-            echo "::error title=Assemble failed (exit $rc)::${msg}"
+            echo "::error title=Assemble tail (exit $rc)::${msg}"
+            msg2=$(grep -iE 'error|invalid|no such|denied|failed|unknown|unable' assemble.log | tail -n10 | head -c2000)
+            msg2=${msg2//'%'/'%25'}
+            msg2=${msg2//$'\r'/'%0D'}
+            msg2=${msg2//$'\n'/'%0A'}
+            echo "::error title=Assemble errors::${msg2}"
             exit "$rc"
           fi
+          tail -5 assemble.log
 
       - name: Upload final artifact
         uses: actions/upload-artifact@v4
