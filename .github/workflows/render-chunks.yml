@@ -14,7 +14,7 @@ permissions:
 jobs:
   chunk:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: blocky-studio
@@ -22,12 +22,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { idx: 0, frames: "0-672" }
-          - { idx: 1, frames: "673-1345" }
-          - { idx: 2, frames: "1346-2018" }
-          - { idx: 3, frames: "2019-2691" }
-          - { idx: 4, frames: "2692-3364" }
-          - { idx: 5, frames: "3365-4034" }
+          - { idx: 0, frames: "0-336" }
+          - { idx: 1, frames: "337-673" }
+          - { idx: 2, frames: "674-1010" }
+          - { idx: 3, frames: "1011-1347" }
+          - { idx: 4, frames: "1348-1684" }
+          - { idx: 5, frames: "1685-2021" }
+          - { idx: 6, frames: "2022-2358" }
+          - { idx: 7, frames: "2359-2695" }
+          - { idx: 8, frames: "2696-3032" }
+          - { idx: 9, frames: "3033-3369" }
+          - { idx: 10, frames: "3370-3706" }
+          - { idx: 11, frames: "3707-4034" }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -90,7 +96,7 @@ jobs:
         run: |
           ls -R parts
           : > list.txt
-          for d in parts/chunk-*; do
+          for d in $(ls -d parts/chunk-* | sort -V); do
             echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt
           done
           cat list.txt
