@@ -53,7 +53,7 @@ jobs:
               --sounds blocky-studio/projects/birthday_cake/sounds.json \
               --sfx-dir blocky-studio/sfx &&
             ffmpeg -y -i video_only.mp4 -i blocky-studio/public/audio/birthday_cake.wav \
-              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4 &&
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k birthday_cake.mp4 &&
             ls -la birthday_cake.mp4
           } > assemble.log 2>&1 || rc=$?
           if [ "$rc" -ne 0 ]; then
