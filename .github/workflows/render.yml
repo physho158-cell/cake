@@ -34,7 +34,10 @@ jobs:
           bash render.sh 2>&1 | tee render.log
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
-            msg=$(tail -n100 render.log | sed -e 's/%/%25/g' -e 's/\r/%0D/g' -e 's/\n/%0A/g')
+            msg=$(tail -n150 render.log | head -c60000)
+            msg=${msg//'%'/'%25'}
+            msg=${msg//$'\r'/'%0D'}
+            msg=${msg//$'\n'/'%0A'}
             echo "::error title=Render failed (exit $rc)::${msg}"
             exit "$rc"
           fi
