@@ -6,6 +6,9 @@ on:
     branches:
       - arena/c8adddf5-cake
 
+permissions:
+  contents: write
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -48,3 +51,21 @@ jobs:
           name: birthday-cake-video
           path: blocky-studio/out/birthday_cake.mp4
           if-no-files-found: error
+
+      - name: Push MP4 to render-output branch
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p render-out
+          sz=$(stat -c%s blocky-studio/out/birthday_cake.mp4)
+          echo "mp4 size: $sz"
+          if [ "$sz" -gt 90000000 ]; then
+            split -b45m blocky-studio/out/birthday_cake.mp4 render-out/birthday_cake.mp4.
+          else
+            cp blocky-studio/out/birthday_cake.mp4 render-out/birthday_cake.mp4
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B render-output
+          git add render-out
+          git commit -m "Rendered birthday_cake.mp4 from run ${{ github.run_id }}"
+          git push --force origin render-output
