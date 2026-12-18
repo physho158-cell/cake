@@ -12,7 +12,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: blocky-studio
@@ -34,8 +34,17 @@ jobs:
 
       - name: Render video (Three.js + Remotion)
         run: |
-          bash render.sh 2>&1 | tee render.log
-          rc=${PIPESTATUS[0]}
+          bash render.sh > render.log 2>&1 &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do
+            sleep 300
+            prog=$(grep -oE 'Rendered [0-9]+/[0-9]+' render.log | tail -1)
+            enc=$(grep -oE 'Encoded [0-9]+/[0-9]+' render.log | tail -1)
+            echo "::notice title=Render progress::${prog:-no-frames-yet} ${enc}"
+          done
+          rc=0
+          wait "$pid" || rc=$?
+          cat render.log
           if [ "$rc" -ne 0 ]; then
             msg=$(tail -n150 render.log | head -c60000)
             msg=${msg//'%'/'%25'}
