@@ -2,15 +2,6 @@ name: Render birthday cake 3D video
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - arena/c8adddf5-cake
-    paths-ignore:
-      - ".github/workflows/render.yml"
-      - ".github/workflows/render-chunks.yml"
-      - ".github/workflows/assemble-only.yml"
-      - "blocky-studio/render.sh"
-      - "blocky-studio/projects/birthday_cake/sounds.json"
 
 permissions:
   contents: write
