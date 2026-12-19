@@ -7,6 +7,18 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "birthday_cake" round 1 (2026-12-19, final 45.6: measured 45.4, visual 46):
+- **Every shot needs a creep-in** (`projects/<name>/story.json`): birthday_cake shipped with 61 % nearly
+  still frames against the target's 0 % (frame-to-frame change median 0.52 vs 9.62) — camera scored 2.8/15.
+- **One sentence, one shot, mean about 1.5 s** (`story.json`): birthday_cake ran 6.41 s mean and 9 cuts/min
+  against the target's 1.46 s and 40 — pacing 11.5/15. Split shots at clause starts and punchline words.
+- **Day needs haze and bloom; the night must not go red** (`story.json` lookOverrides / look presets):
+  mean luma 77 vs 101, warmth 2.56 vs 1.71, arc x3.15 vs x1.69 — arc 30/10, colour 77.7/25.
+- **Fill the frame** (`story.json`): edge density 11.9 % vs 13.6 %; many shots are one or two figures on
+  empty ground. Crowds, two or three props per shot, relief materials.
+- **Caption glyphs too small and word swaps too slow** (`src/remotion/Captions.tsx` / `final.json`):
+  height 0.048 vs 0.068, changes 1.4/s vs 4.6/s — captions 66.1/10.
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
