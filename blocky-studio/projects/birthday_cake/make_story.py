@@ -24,7 +24,7 @@ shots = []
 
 # ---------------------------------------------------------------- looks
 DAY_FOG = {"color": "#dbe7f7", "density": 0.004}
-DAY_POST = {"toneMapping": "none", "exposure": 1.06,
+DAY_POST = {"toneMapping": "none", "exposure": 1.16,
             "bloom": {"strength": 0.3, "radius": 0.7, "threshold": 0.92},
             "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1, 1, 1], "gamma": 1, "vignette": 0}}
 # NIGHT_EMBER, brighter and de-reddened: exposure up, bloom down, warm gain neutralised
@@ -33,9 +33,9 @@ NIGHT_LOOK = {
             "hazeHeight": 0.03, "cloudLight": "#6f433a", "cloudDark": "#2c1b19",
             "cloudCover": 0.2, "cloudScale": 1, "cloudSeed": 3},
     "fog": {"color": "#4c342e", "density": 0.0035},
-    "lights": {"hemi": {"sky": "#9d7a70", "ground": "#38241e", "intensity": 1.45},
-               "key": {"color": "#ffd9c4", "intensity": 3.0, "from": [-0.35, 0.6, 0.8], "shadow": True}},
-    "post": {"toneMapping": "none", "exposure": 1.22,
+    "lights": {"hemi": {"sky": "#9d7a70", "ground": "#38241e", "intensity": 1.65},
+               "key": {"color": "#ffd9c4", "intensity": 3.2, "from": [-0.35, 0.6, 0.8], "shadow": True}},
+    "post": {"toneMapping": "none", "exposure": 1.42,
              "bloom": {"strength": 0.35, "radius": 0.8, "threshold": 0.92},
              "ao": {"radius": 1.5, "intensity": 1},
              "grade": {"saturation": 0.97, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.02, 0.99, 0.97], "gamma": 1, "vignette": 0}}}
@@ -91,9 +91,9 @@ def crowds_for(set_id, mood="calm", cheer=0.0, seed=1):
         return []
     w = dict(mood=mood, walk=0.5, walkDir=0, bothWays=True)
     return [
-        {"palette": "water", "count": 30, "area": [-12, -66, 16, -22], "facing": 0, "seed": seed, **w},
-        {"palette": "fire", "count": 22, "area": [-12, -58, 16, -14], "facing": 0, "cheer": cheer, "seed": seed + 7, **w},
-        {"palette": "fire", "count": 5, "area": [9, -16, 15, -4], "facing": -50, "cheer": cheer, "seed": seed + 3},
+        {"palette": "water", "count": 34, "area": [-12, -70, 16, -36], "facing": 0, "seed": seed, **w},
+        {"palette": "fire", "count": 26, "area": [-12, -34, 16, -16], "facing": 0, "cheer": cheer, "seed": seed + 7, **w},
+        {"palette": "fire", "count": 8, "area": [7, -14, 15, -2], "facing": -50, "cheer": cheer, "seed": seed + 3},
     ]
 
 def mood_for(shot_id, cheer_ids):
