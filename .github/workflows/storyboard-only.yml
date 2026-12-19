@@ -1,0 +1,90 @@
+name: Storyboard QA (birthday_cake)
+
+# Cheap style-verification loop: renders one frame per shot, scores colour/detail
+# against the skill's target profile, and uploads the sheet. ~10 minutes of quota.
+# Triggered by pushes that touch the story, the engine, the scripts, or this file.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/storyboard-only.yml"
+      - "blocky-studio/projects/birthday_cake/**"
+      - "blocky-studio/src/**"
+      - "blocky-studio/scripts/**"
+      - "blocky-studio/lab/target/**"
+
+permissions:
+  contents: read
+
+jobs:
+  storyboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: blocky-studio
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: blocky-studio/package-lock.json
+
+      - name: Install studio dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install python dependencies
+        run: pip install numpy opencv-python-headless imageio-ffmpeg
+
+      - name: Build final.json
+        run: npx tsx scripts/build-video.ts projects/birthday_cake
+
+      - name: Build storyboard
+        run: npx tsx scripts/storyboard.ts projects/birthday_cake
+
+      - name: Render storyboard frames
+        run: npx remotion render src/index.ts Final out/birthday_cake_board --props=projects/birthday_cake/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=2 --timeout=180000
+
+      - name: Contact sheet
+        run: python scripts/board_sheet.py projects/birthday_cake out/birthday_cake_board out/birthday_cake_storyboard.jpg
+
+      - name: Score against the target profile
+        run: |
+          python scripts/qa_score.py frames out/birthday_cake_board lab/target/profile.json | tee out/scores.txt
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '### Storyboard scores (colour + detail vs target)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat out/scores.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Annotate the run
+        if: always()
+        run: |
+          if [ -f out/scores.txt ]; then
+            MSG=$(head -c 3000 out/scores.txt | sed 's/%/%25/g')
+            echo "::notice::Storyboard scores: ${MSG//$'\n'/%0A}"
+          else
+            echo "::error::scores.txt missing - scoring step failed"
+          fi
+
+      - name: Upload storyboard artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storyboard-birthday_cake
+          path: |
+            blocky-studio/out/birthday_cake_storyboard.jpg
+            blocky-studio/out/scores.txt
+            blocky-studio/out/birthday_cake_board
+          if-no-files-found: warn
+          retention-days: 30

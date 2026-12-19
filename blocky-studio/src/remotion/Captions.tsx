@@ -9,17 +9,21 @@ import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfi
 export type Caption = { w: string; f: number }; // text as displayed, first frame
 
 const FONT = "CaptionFont";
+const FONT_MM = "CaptionFontMM";                       // Burmese glyphs: Poppins has none (captions rendered as boxes)
+const FONT_STACK = `${FONT_MM}, ${FONT}`; // Burmese first: Poppins-first never falls through per glyph (renders boxes)
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
 const EM_PER_XHEIGHT = 1 / 0.548, ASCENT = 1.05;
-export const CAPTION_TUNE = { xHeight: 36, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
+export const CAPTION_TUNE = { xHeight: 51, baseline: 682, outline: 5, shadow: 2 }; // at 960 px frame height (cap ~65 px = target 0.068)
 
 export const useCaptionFont = () => {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const h = delayRender("caption font");
     const face = new FontFace(FONT, `url(${staticFile("fonts/Poppins-Bold.ttf")})`);
-    face.load().then((f) => {
-      (document.fonts as unknown as { add: (f: FontFace) => void }).add(f);
+    const mm = new FontFace(FONT_MM, `url(${staticFile("fonts/NotoSansMyanmar.ttf")})`, { weight: "100 900" });
+    Promise.all([face.load(), mm.load()]).then(([f1, f2]) => {
+      const fonts = document.fonts as unknown as { add: (f: FontFace) => void };
+      fonts.add(f1); fonts.add(f2);
       setReady(true);
       continueRender(h);
     });
@@ -37,7 +41,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const k = height / 960, size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k;
   const base: React.CSSProperties = {
     position: "absolute", left: 0, width, textAlign: "center", whiteSpace: "nowrap",
-    top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
+    top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: FONT_STACK, fontSize: size, lineHeight: 1.4, fontWeight: 700,
     WebkitTextStroke: `${CAPTION_TUNE.outline * 2 * k}px #000`, paintOrder: "stroke fill", letterSpacing: 0,
   };
   const s = CAPTION_TUNE.shadow * k;

@@ -1,0 +1,3743 @@
+{
+  "audio": "audio/birthday_cake.wav",
+  "names": [
+    "ပင်ပင်",
+    "ဇင်",
+    "ကိုကျော်",
+    "အဘွား",
+    "အမေ"
+  ],
+  "sfx": [],
+  "shots": [
+    {
+      "id": "01_town_aerial",
+      "cue": 0,
+      "set": "aerialKingdoms",
+      "look": "DAY_SUN",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -600
+        ],
+        "extent": 700
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              185,
+              60
+            ],
+            "target": [
+              0,
+              0,
+              -450
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              165,
+              20
+            ],
+            "target": [
+              0,
+              0,
+              -450
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "whoosh_air",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "02_blow_candles",
+      "cue": 7,
+      "set": "kitchen",
+      "look": "INTERIOR_NEUTRAL",
+      "shadow": {
+        "focus": [
+          -3.5,
+          3,
+          -4
+        ],
+        "extent": 26
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -3.8,
+            -3.4
+          ],
+          "yaw": 35,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "neutralTalk"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              8.6,
+              4.4,
+              2.2
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              7.4,
+              4.3,
+              1.5
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "lookOverrides": {
+        "lights": {
+          "hemi": {
+            "sky": "#e6ddd2",
+            "ground": "#8a7a6a",
+            "intensity": 1.9
+          },
+          "key": {
+            "color": "#fff0dc",
+            "intensity": 1.8,
+            "from": [
+              0.5,
+              0.8,
+              0.7
+            ],
+            "shadow": true
+          }
+        }
+      },
+      "setParams": {
+        "chairs": []
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.51,
+                -3.0
+              ],
+              "size": [
+                0.44999999999999996,
+                0.42
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.756,
+                -3.0
+              ],
+              "size": [
+                0.46349999999999997,
+                0.072
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.9179999999999997,
+                -3.0
+              ],
+              "size": [
+                0.036,
+                0.3
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "pop_soft_in",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "03_examples_kids",
+      "cue": 13,
+      "set": "waterStreet",
+      "look": "DAY_SUN",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -2.8,
+            -2.0
+          ],
+          "yaw": 25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        },
+        {
+          "character": "zin",
+          "pos": [
+            1.8,
+            -2.5
+          ],
+          "yaw": -25,
+          "talk": false,
+          "faces": [
+            {
+              "f": 0,
+              "v": "bigHappy"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "pop_b",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "04_the_rule",
+      "cue": 20,
+      "set": "tabletPlaza",
+      "look": "DAY_COOL",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -3.0,
+            -2.0
+          ],
+          "yaw": 20,
+          "faces": [
+            {
+              "f": 0,
+              "v": "neutralTalk"
+            }
+          ]
+        },
+        {
+          "character": "zin",
+          "pos": [
+            2.2,
+            -2.0
+          ],
+          "yaw": -20,
+          "faces": [
+            {
+              "f": 0,
+              "v": "smug"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 45,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              2,
+              4.6,
+              13
+            ],
+            "target": [
+              0,
+              4.0,
+              -8
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              1.4,
+              4.5,
+              11
+            ],
+            "target": [
+              0,
+              4.0,
+              -8
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sound": "hit"
+    },
+    {
+      "id": "05_odd_crumbs",
+      "cue": 26,
+      "set": "kitchen",
+      "look": "INTERIOR_NEUTRAL",
+      "shadow": {
+        "focus": [
+          -3.5,
+          3,
+          -4
+        ],
+        "extent": 26
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -3.8,
+            -3.4
+          ],
+          "yaw": 35,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "neutralTalk"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              8.6,
+              4.4,
+              2.2
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              7.4,
+              4.3,
+              1.5
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "lookOverrides": {
+        "lights": {
+          "hemi": {
+            "sky": "#e6ddd2",
+            "ground": "#8a7a6a",
+            "intensity": 1.9
+          },
+          "key": {
+            "color": "#fff0dc",
+            "intensity": 1.8,
+            "from": [
+              0.5,
+              0.8,
+              0.7
+            ],
+            "shadow": true
+          }
+        }
+      },
+      "setParams": {
+        "chairs": []
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.51,
+                -3.0
+              ],
+              "size": [
+                0.44999999999999996,
+                0.42
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.756,
+                -3.0
+              ],
+              "size": [
+                0.46349999999999997,
+                0.072
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.9179999999999997,
+                -3.0
+              ],
+              "size": [
+                0.036,
+                0.3
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "click",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "06_meet_pinpin",
+      "cue": 33,
+      "set": "kitchen",
+      "look": "INTERIOR_NEUTRAL",
+      "shadow": {
+        "focus": [
+          -3.5,
+          3,
+          -4
+        ],
+        "extent": 26
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -3.8,
+            -3.4
+          ],
+          "yaw": 35,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              8.6,
+              4.4,
+              2.2
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              7.4,
+              4.3,
+              1.5
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "lookOverrides": {
+        "lights": {
+          "hemi": {
+            "sky": "#e6ddd2",
+            "ground": "#8a7a6a",
+            "intensity": 1.9
+          },
+          "key": {
+            "color": "#fff0dc",
+            "intensity": 1.8,
+            "from": [
+              0.5,
+              0.8,
+              0.7
+            ],
+            "shadow": true
+          }
+        }
+      },
+      "setParams": {
+        "chairs": []
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.51,
+                -3.0
+              ],
+              "size": [
+                0.44999999999999996,
+                0.42
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.756,
+                -3.0
+              ],
+              "size": [
+                0.46349999999999997,
+                0.072
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.9179999999999997,
+                -3.0
+              ],
+              "size": [
+                0.036,
+                0.3
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "pop_c",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "07_crumb_jar",
+      "cue": 40,
+      "set": "kitchen",
+      "look": "INTERIOR_NEUTRAL",
+      "shadow": {
+        "focus": [
+          -3.5,
+          3,
+          -4
+        ],
+        "extent": 26
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -3.8,
+            -3.4
+          ],
+          "yaw": 35,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "neutralTalk"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              8.6,
+              4.4,
+              2.2
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              7.4,
+              4.3,
+              1.5
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "lookOverrides": {
+        "lights": {
+          "hemi": {
+            "sky": "#e6ddd2",
+            "ground": "#8a7a6a",
+            "intensity": 1.9
+          },
+          "key": {
+            "color": "#fff0dc",
+            "intensity": 1.8,
+            "from": [
+              0.5,
+              0.8,
+              0.7
+            ],
+            "shadow": true
+          }
+        }
+      },
+      "setParams": {
+        "chairs": []
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.51,
+                -3.0
+              ],
+              "size": [
+                0.44999999999999996,
+                0.42
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.756,
+                -3.0
+              ],
+              "size": [
+                0.46349999999999997,
+                0.072
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.9179999999999997,
+                -3.0
+              ],
+              "size": [
+                0.036,
+                0.3
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "pop_soft",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "08_zin_giant_cake",
+      "cue": 46,
+      "set": "waterStreet",
+      "look": "DAY_SUN",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -2.8,
+            -2.0
+          ],
+          "yaw": 25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        },
+        {
+          "character": "zin",
+          "pos": [
+            1.8,
+            -2.5
+          ],
+          "yaw": -25,
+          "talk": false,
+          "faces": [
+            {
+              "f": 0,
+              "v": "smug"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                1.8,
+                0.5249999999999999,
+                -0.5
+              ],
+              "size": [
+                1.125,
+                1.0499999999999998
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.8,
+                1.14,
+                -0.5
+              ],
+              "size": [
+                1.15875,
+                0.18
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.8,
+                1.6949999999999998,
+                -0.5
+              ],
+              "size": [
+                0.8775000000000001,
+                1.0499999999999998
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.8,
+                2.3099999999999996,
+                -0.5
+              ],
+              "size": [
+                0.9038250000000001,
+                0.18
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.08,
+                2.715,
+                -0.5
+              ],
+              "size": [
+                0.09,
+                0.75
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.56,
+                2.715,
+                -0.5
+              ],
+              "size": [
+                0.09,
+                0.75
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.04,
+                2.715,
+                -0.5
+              ],
+              "size": [
+                0.09,
+                0.75
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.52,
+                2.715,
+                -0.5
+              ],
+              "size": [
+                0.09,
+                0.75
+              ],
+              "color": "#f59e0b"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "bell_pop",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "09_crumb_nickname",
+      "cue": 53,
+      "set": "waterStreet",
+      "look": "DAY_SUN",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -2.8,
+            -2.0
+          ],
+          "yaw": 25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        },
+        {
+          "character": "zin",
+          "pos": [
+            1.8,
+            -2.5
+          ],
+          "yaw": -25,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "smug"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "whoosh_quick",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "10_grandma_warning",
+      "cue": 59,
+      "set": "kitchen",
+      "look": "INTERIOR_NEUTRAL",
+      "shadow": {
+        "focus": [
+          -3.5,
+          3,
+          -4
+        ],
+        "extent": 26
+      },
+      "actors": [
+        {
+          "character": "grandma",
+          "pos": [
+            -4.2,
+            -3.0
+          ],
+          "yaw": 35,
+          "talk": true,
+          "clips": [
+            {
+              "clip": "pointUp",
+              "word": 60
+            }
+          ],
+          "faces": [
+            {
+              "f": 0,
+              "v": "neutralTalk"
+            },
+            {
+              "word": 61,
+              "v": "worried"
+            }
+          ]
+        },
+        {
+          "character": "pinpin",
+          "pos": [
+            -2.2,
+            -5.2
+          ],
+          "yaw": -55,
+          "faces": [
+            {
+              "f": 0,
+              "v": "blank"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              8.6,
+              4.4,
+              2.2
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              7.4,
+              4.3,
+              1.5
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "lookOverrides": {
+        "lights": {
+          "hemi": {
+            "sky": "#e6ddd2",
+            "ground": "#8a7a6a",
+            "intensity": 1.9
+          },
+          "key": {
+            "color": "#fff0dc",
+            "intensity": 1.8,
+            "from": [
+              0.5,
+              0.8,
+              0.7
+            ],
+            "shadow": true
+          }
+        }
+      },
+      "setParams": {
+        "chairs": []
+      },
+      "sfx": [
+        {
+          "type": "transition",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "11_turn_200th",
+      "cue": 66,
+      "set": "fireCourtyard",
+      "look": "DUSK_MAGENTA",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": true
+      },
+      "sfx": [
+        {
+          "type": "riser",
+          "at": 0,
+          "lead": 1.84
+        }
+      ]
+    },
+    {
+      "id": "12_house_cake",
+      "cue": 72,
+      "set": "fireCourtyard",
+      "look": "DUSK_MAGENTA",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -4.2,
+            2.0
+          ],
+          "yaw": 160,
+          "faces": [
+            {
+              "f": 0,
+              "v": "hollowShock"
+            }
+          ]
+        },
+        {
+          "character": "mom",
+          "pos": [
+            -1.8,
+            2.5
+          ],
+          "yaw": 170,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        },
+        {
+          "character": "mayor",
+          "pos": [
+            3.2,
+            1.8
+          ],
+          "yaw": -160,
+          "faces": [
+            {
+              "f": 0,
+              "v": "bigHappy"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": true
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.47,
+                -8
+              ],
+              "size": [
+                3.1500000000000004,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                3.192,
+                -8
+              ],
+              "size": [
+                3.2445000000000004,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                4.7459999999999996,
+                -8
+              ],
+              "size": [
+                2.4570000000000003,
+                2.94
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                6.467999999999999,
+                -8
+              ],
+              "size": [
+                2.5307100000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                8.022,
+                -8
+              ],
+              "size": [
+                1.7640000000000005,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                9.744,
+                -8
+              ],
+              "size": [
+                1.8169200000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0.0,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sound": "hit"
+    },
+    {
+      "id": "13_all_blow",
+      "cue": 79,
+      "set": "fireCourtyard",
+      "look": "DUSK_MAGENTA",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -4.2,
+            2.0
+          ],
+          "yaw": 160,
+          "faces": [
+            {
+              "f": 0,
+              "v": "hollowShock"
+            }
+          ]
+        },
+        {
+          "character": "mom",
+          "pos": [
+            -1.8,
+            2.5
+          ],
+          "yaw": 170,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        },
+        {
+          "character": "mayor",
+          "pos": [
+            3.2,
+            1.8
+          ],
+          "yaw": -160,
+          "faces": [
+            {
+              "f": 0,
+              "v": "bigHappy"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": true
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.47,
+                -8
+              ],
+              "size": [
+                3.1500000000000004,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                3.192,
+                -8
+              ],
+              "size": [
+                3.2445000000000004,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                4.7459999999999996,
+                -8
+              ],
+              "size": [
+                2.4570000000000003,
+                2.94
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                6.467999999999999,
+                -8
+              ],
+              "size": [
+                2.5307100000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                8.022,
+                -8
+              ],
+              "size": [
+                1.7640000000000005,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                9.744,
+                -8
+              ],
+              "size": [
+                1.8169200000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0.0,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        },
+        {
+          "type": "steam",
+          "pos": [
+            0,
+            10,
+            -8
+          ],
+          "count": 40,
+          "spread": 6,
+          "rise": 1.5,
+          "size": 1.8,
+          "color": "#e8eaed",
+          "opacity": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh_air",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "14_candles_out",
+      "cue": 86,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -4.2,
+            2.0
+          ],
+          "yaw": 160,
+          "faces": [
+            {
+              "f": 0,
+              "v": "hollowShock"
+            }
+          ]
+        },
+        {
+          "character": "mom",
+          "pos": [
+            -1.8,
+            2.5
+          ],
+          "yaw": 170,
+          "faces": [
+            {
+              "f": 0,
+              "v": "blank"
+            }
+          ]
+        },
+        {
+          "character": "mayor",
+          "pos": [
+            3.2,
+            1.8
+          ],
+          "yaw": -160,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.47,
+                -8
+              ],
+              "size": [
+                3.1500000000000004,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                3.192,
+                -8
+              ],
+              "size": [
+                3.2445000000000004,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                4.7459999999999996,
+                -8
+              ],
+              "size": [
+                2.4570000000000003,
+                2.94
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                6.467999999999999,
+                -8
+              ],
+              "size": [
+                2.5307100000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                8.022,
+                -8
+              ],
+              "size": [
+                1.7640000000000005,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                9.744,
+                -8
+              ],
+              "size": [
+                1.8169200000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0.0,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "hiss",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "15_mom_forgets",
+      "cue": 92,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "mom",
+          "pos": [
+            -1.5,
+            -1.5
+          ],
+          "yaw": 20,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "blank"
+            },
+            {
+              "word": 94,
+              "v": "worried"
+            }
+          ]
+        },
+        {
+          "character": "pinpin",
+          "pos": [
+            1.8,
+            -1.2
+          ],
+          "yaw": -25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              2.0,
+              4.3,
+              8.2
+            ],
+            "target": [
+              0,
+              3.9,
+              -1.4
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              1.4,
+              4.2,
+              6.8
+            ],
+            "target": [
+              0,
+              3.9,
+              -1.4
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "sfx": [
+        {
+          "type": "riser_fear",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "16_town_panic",
+      "cue": 99,
+      "set": "nightField",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              1,
+              5.2,
+              16
+            ],
+            "target": [
+              0,
+              3.8,
+              -4
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0.5,
+              4.8,
+              13.5
+            ],
+            "target": [
+              0,
+              3.8,
+              -4
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "crowd_panic",
+          "at": 0,
+          "dur": "shot",
+          "gain": -10
+        }
+      ]
+    },
+    {
+      "id": "17_mayor_fails",
+      "cue": 105,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "mayor",
+          "pos": [
+            0,
+            -2.5
+          ],
+          "yaw": 10,
+          "talk": true,
+          "clips": [
+            {
+              "clip": "shrugOut",
+              "word": 106
+            }
+          ],
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "sound": "hit"
+    },
+    {
+      "id": "18_kokyaw_fails",
+      "cue": 112,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "kokyaw",
+          "pos": [
+            0,
+            -2.5
+          ],
+          "yaw": 15,
+          "faces": [
+            {
+              "f": 0,
+              "v": "nervous"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                0.42,
+                -0.5
+              ],
+              "size": [
+                0.8999999999999999,
+                0.84
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                0.9119999999999999,
+                -0.5
+              ],
+              "size": [
+                0.9269999999999999,
+                0.144
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.3559999999999999,
+                -0.5
+              ],
+              "size": [
+                0.702,
+                0.84
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.8479999999999999,
+                -0.5
+              ],
+              "size": [
+                0.7230599999999999,
+                0.144
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -0.192,
+                2.1719999999999997,
+                -0.5
+              ],
+              "size": [
+                0.072,
+                0.6
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0.192,
+                2.1719999999999997,
+                -0.5
+              ],
+              "size": [
+                0.072,
+                0.6
+              ],
+              "color": "#f59e0b"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh_short",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "19_zindad_fails",
+      "cue": 119,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "zindad",
+          "pos": [
+            -1.5,
+            -1.5
+          ],
+          "yaw": 155,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.47,
+                -8
+              ],
+              "size": [
+                3.1500000000000004,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                3.192,
+                -8
+              ],
+              "size": [
+                3.2445000000000004,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                4.7459999999999996,
+                -8
+              ],
+              "size": [
+                2.4570000000000003,
+                2.94
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                6.467999999999999,
+                -8
+              ],
+              "size": [
+                2.5307100000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                8.022,
+                -8
+              ],
+              "size": [
+                1.7640000000000005,
+                2.94
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                9.744,
+                -8
+              ],
+              "size": [
+                1.8169200000000005,
+                0.504
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0.0,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.344,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.688,
+                10.878,
+                -8
+              ],
+              "size": [
+                0.252,
+                2.1
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "pop_b",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "20_all_fail",
+      "cue": 125,
+      "set": "nightField",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              1,
+              5.2,
+              16
+            ],
+            "target": [
+              0,
+              3.8,
+              -4
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0.5,
+              4.8,
+              13.5
+            ],
+            "target": [
+              0,
+              3.8,
+              -4
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "click",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "21_reframe_grandma",
+      "cue": 132,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "hollowShock"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "embers",
+          "count": 120,
+          "box": [
+            18,
+            12,
+            18
+          ],
+          "centre": [
+            0,
+            5,
+            -2
+          ],
+          "size": 0.14,
+          "gain": 1.6
+        }
+      ],
+      "sfx": [
+        {
+          "type": "riser_burst",
+          "at": 0,
+          "lead": 2.31
+        }
+      ]
+    },
+    {
+      "id": "22_crumbs_hold_mem",
+      "cue": 138,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "embers",
+          "count": 120,
+          "box": [
+            18,
+            12,
+            18
+          ],
+          "centre": [
+            0,
+            5,
+            -2
+          ],
+          "size": 0.14,
+          "gain": 1.6
+        }
+      ],
+      "sfx": [
+        {
+          "type": "bell_pop",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "23_run_to_cake",
+      "cue": 145,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ],
+          "to": [
+            0,
+            -6.0
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                1.4,
+                -10
+              ],
+              "size": [
+                3.0,
+                2.8
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                3.04,
+                -10
+              ],
+              "size": [
+                3.09,
+                0.48
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                4.52,
+                -10
+              ],
+              "size": [
+                2.34,
+                2.8
+              ],
+              "color": "#f2c6d4"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                6.16,
+                -10
+              ],
+              "size": [
+                2.4102,
+                0.48
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                7.639999999999999,
+                -10
+              ],
+              "size": [
+                1.6800000000000002,
+                2.8
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0,
+                9.28,
+                -10
+              ],
+              "size": [
+                1.7304000000000002,
+                0.48
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.56,
+                10.36,
+                -10
+              ],
+              "size": [
+                0.24,
+                2.0
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -1.28,
+                10.36,
+                -10
+              ],
+              "size": [
+                0.24,
+                2.0
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                0.0,
+                10.36,
+                -10
+              ],
+              "size": [
+                0.24,
+                2.0
+              ],
+              "color": "#4dc9e6"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                1.28,
+                10.36,
+                -10
+              ],
+              "size": [
+                0.24,
+                2.0
+              ],
+              "color": "#f59e0b"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                2.56,
+                10.36,
+                -10
+              ],
+              "size": [
+                0.24,
+                2.0
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh_quick",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "24_first_crumb_small",
+      "cue": 151,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "sfx": [
+        {
+          "type": "pop_soft_in",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "25_open_jar",
+      "cue": 158,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "vfx": [
+        {
+          "type": "embers",
+          "count": 120,
+          "box": [
+            18,
+            12,
+            18
+          ],
+          "centre": [
+            0,
+            5,
+            -2
+          ],
+          "size": 0.14,
+          "gain": 1.6
+        }
+      ],
+      "sfx": [
+        {
+          "type": "pop_c",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "26_mom_remembers",
+      "cue": 165,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "mom",
+          "pos": [
+            -1.5,
+            -1.5
+          ],
+          "yaw": 20,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "hollowShock"
+            },
+            {
+              "word": 167,
+              "v": "bigHappy"
+            }
+          ]
+        },
+        {
+          "character": "pinpin",
+          "pos": [
+            1.8,
+            -1.2
+          ],
+          "yaw": -25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              2.0,
+              4.3,
+              8.2
+            ],
+            "target": [
+              0,
+              3.9,
+              -1.4
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              1.4,
+              4.2,
+              6.8
+            ],
+            "target": [
+              0,
+              3.9,
+              -1.4
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "sound": "hit"
+    },
+    {
+      "id": "27_share_town",
+      "cue": 171,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            0,
+            -2.0
+          ],
+          "yaw": 15,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "worried"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "sfx": [
+        {
+          "type": "loading_soft",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "28_zin_remembers",
+      "cue": 178,
+      "set": "fireCourtyard",
+      "look": "NIGHT_EMBER",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 55
+      },
+      "actors": [
+        {
+          "character": "zin",
+          "pos": [
+            -1.4,
+            -1.5
+          ],
+          "yaw": 22,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "blank"
+            },
+            {
+              "word": 180,
+              "v": "bigHappy"
+            }
+          ]
+        },
+        {
+          "character": "pinpin",
+          "pos": [
+            1.8,
+            -1.4
+          ],
+          "yaw": -22,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "setParams": {
+        "torches": false
+      },
+      "sfx": [
+        {
+          "type": "crowd_cheer",
+          "at": 0,
+          "dur": "shot",
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "id": "29_coda_new_normal",
+      "cue": 184,
+      "set": "waterStreet",
+      "look": "DAY_SUN",
+      "shadow": {
+        "focus": [
+          0,
+          0,
+          -8
+        ],
+        "extent": 48
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -2.8,
+            -2.0
+          ],
+          "yaw": 25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        },
+        {
+          "character": "zin",
+          "pos": [
+            1.8,
+            -2.5
+          ],
+          "yaw": -25,
+          "talk": false,
+          "faces": [
+            {
+              "f": 0,
+              "v": "bigHappy"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              0,
+              4.5,
+              13
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              0,
+              4.3,
+              11.2
+            ],
+            "target": [
+              0,
+              3.8,
+              -2
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "transition",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "30_callback_ending",
+      "cue": 191,
+      "set": "kitchen",
+      "look": "INTERIOR_NEUTRAL",
+      "shadow": {
+        "focus": [
+          -3.5,
+          3,
+          -4
+        ],
+        "extent": 26
+      },
+      "actors": [
+        {
+          "character": "pinpin",
+          "pos": [
+            -3.8,
+            -3.4
+          ],
+          "yaw": 35,
+          "talk": true,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happyArcs"
+            }
+          ]
+        },
+        {
+          "character": "zin",
+          "pos": [
+            -1.2,
+            -4.6
+          ],
+          "yaw": -25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "smug"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "fov": 42,
+        "keys": [
+          {
+            "u": 0,
+            "pos": [
+              8.6,
+              4.4,
+              2.2
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ]
+          },
+          {
+            "u": 1,
+            "pos": [
+              7.4,
+              4.3,
+              1.5
+            ],
+            "target": [
+              -3.5,
+              3.8,
+              -3.5
+            ],
+            "ease": "linear"
+          }
+        ]
+      },
+      "lookOverrides": {
+        "lights": {
+          "hemi": {
+            "sky": "#e6ddd2",
+            "ground": "#8a7a6a",
+            "intensity": 1.9
+          },
+          "key": {
+            "color": "#fff0dc",
+            "intensity": 1.8,
+            "from": [
+              0.5,
+              0.8,
+              0.7
+            ],
+            "shadow": true
+          }
+        }
+      },
+      "setParams": {
+        "chairs": []
+      },
+      "vfx": [
+        {
+          "type": "props",
+          "items": [
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.51,
+                -3.0
+              ],
+              "size": [
+                0.44999999999999996,
+                0.42
+              ],
+              "color": "#f5d7b5"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.756,
+                -3.0
+              ],
+              "size": [
+                0.46349999999999997,
+                0.072
+              ],
+              "color": "#fff7f2"
+            },
+            {
+              "shape": "cyl",
+              "pos": [
+                -2.6,
+                2.9179999999999997,
+                -3.0
+              ],
+              "size": [
+                0.036,
+                0.3
+              ],
+              "color": "#4dc9e6"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "bell_pop",
+          "at": 0
+        }
+      ]
+    }
+  ]
+}
