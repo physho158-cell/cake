@@ -2,11 +2,6 @@ name: Render birthday cake (parallel chunks)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - arena/c8adddf5-cake
-    paths:
-      - ".github/workflows/render-chunks.yml"
 
 permissions:
   contents: write
@@ -103,6 +98,7 @@ jobs:
       - name: Concat video and mix audio
         run: |
           ls -R parts
+          { command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); }
           : > list.txt
           for d in $(ls -d parts/chunk-* | sort -V); do
             echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt

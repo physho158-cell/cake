@@ -25,12 +25,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Download chunks from render run50376095998
+      - name: Download chunks from render run50436053925
         uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
           path: parts
-          run-id: 50376095998
+          run-id: 50436053925
           github-token: ${{ github.token }}
 
       - name: Concat video and mix audio
@@ -95,7 +95,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git checkout -B render-output
             git add render-out
-            git commit -m "Assembled birthday_cake.mp4 from run50376095998"
+            git commit -m "Assembled birthday_cake.mp4 from run50436053925"
             git push --force origin render-output
           } > push.log 2>&1 || rc=$?
           tail -30 push.log
