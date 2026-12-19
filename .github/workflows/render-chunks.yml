@@ -22,18 +22,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { idx: 0, frames: "0-336" }
-          - { idx: 1, frames: "337-673" }
-          - { idx: 2, frames: "674-1010" }
-          - { idx: 3, frames: "1011-1347" }
-          - { idx: 4, frames: "1348-1684" }
-          - { idx: 5, frames: "1685-2021" }
-          - { idx: 6, frames: "2022-2358" }
-          - { idx: 7, frames: "2359-2695" }
-          - { idx: 8, frames: "2696-3032" }
-          - { idx: 9, frames: "3033-3369" }
-          - { idx: 10, frames: "3370-3706" }
-          - { idx: 11, frames: "3707-4034" }
+          - { idx: 0, frames: "0-201" }
+          - { idx: 1, frames: "202-403" }
+          - { idx: 2, frames: "404-605" }
+          - { idx: 3, frames: "606-807" }
+          - { idx: 4, frames: "808-1009" }
+          - { idx: 5, frames: "1010-1211" }
+          - { idx: 6, frames: "1212-1413" }
+          - { idx: 7, frames: "1414-1615" }
+          - { idx: 8, frames: "1616-1817" }
+          - { idx: 9, frames: "1818-2019" }
+          - { idx: 10, frames: "2020-2221" }
+          - { idx: 11, frames: "2222-2423" }
+          - { idx: 12, frames: "2424-2625" }
+          - { idx: 13, frames: "2626-2827" }
+          - { idx: 14, frames: "2828-3029" }
+          - { idx: 15, frames: "3030-3231" }
+          - { idx: 16, frames: "3232-3433" }
+          - { idx: 17, frames: "3434-3635" }
+          - { idx: 18, frames: "3636-3837" }
+          - { idx: 19, frames: "3838-4034" }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -100,7 +108,7 @@ jobs:
             echo "file '$PWD/$d/birthday_cake.mp4'" >> list.txt
           done
           cat list.txt
-          ffmpeg -y -f concat -safe0 -i list.txt -c:v copy -an video_only.mp4
+          ffmpeg -y -f concat -safe 0 -i list.txt -c:v copy -an video_only.mp4
           python3 -m venv blocky-studio/.venv
           blocky-studio/.venv/bin/pip install -q numpy imageio-ffmpeg
           mkdir -p blocky-studio/public/audio
@@ -111,7 +119,7 @@ jobs:
             --sounds blocky-studio/projects/birthday_cake/sounds.json \
             --sfx-dir blocky-studio/sfx
           ffmpeg -y -i video_only.mp4 -i blocky-studio/public/audio/birthday_cake.wav \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a192k birthday_cake.mp4
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k birthday_cake.mp4
           ls -la birthday_cake.mp4
 
       - name: Upload final artifact
